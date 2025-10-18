@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Tic-Tac-Toe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="title">3D Tic-Tac-Toe</h1>
+            <div class="game-info">
+                <div class="current-player">
+                    <span class="label">Current Player:</span>
+                    <span class="player-display" id="currentPlayer">X</span>
+                </div>
+                <div class="score-board">
+                    <div class="score-item">
+                        <span class="score-label">X Wins:</span>
+                        <span class="score-value" id="xScore">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">O Wins:</span>
+                        <span class="score-value" id="oScore">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-label">Draws:</span>
+                        <span class="score-value" id="drawScore">0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <div class="game-board" id="gameBoard">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+            
+            <div class="message" id="message"></div>
+            
+            <div class="controls">
+                <button class="btn btn-primary" id="resetBtn">New Game</button>
+                <button class="btn btn-secondary" id="resetScoreBtn">Reset Score</button>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Click on any cell to make your move!</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
