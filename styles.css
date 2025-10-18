@@ -1,0 +1,130 @@
+:root{
+  --bg: #0b0f17;
+  --panel: #111827;
+  --panel-2: #0f172a;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --primary: #60a5fa;
+  --accent: #34d399;
+  --danger: #fb7185;
+  --shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04);
+  --radius: 16px;
+  --glass: rgba(255,255,255,.04);
+}
+
+:root.light{
+  --bg: #f3f4f6;
+  --panel: #ffffff;
+  --panel-2: #eef2ff;
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #2563eb;
+  --accent: #059669;
+  --danger: #dc2626;
+  --shadow: 0 10px 30px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.8);
+  --glass: rgba(0,0,0,.04);
+}
+
+*{ box-sizing: border-box }
+html,body{ height:100% }
+body{
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: radial-gradient(1200px 800px at 80% -10%, rgba(37,99,235,.1), transparent 60%),
+              radial-gradient(900px 600px at 10% 110%, rgba(16,185,129,.1), transparent 60%),
+              var(--bg);
+  color: var(--text);
+}
+
+.app{ max-width: 980px; margin: 0 auto; padding: 24px; display: grid; gap: 24px }
+
+.app__header{
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.title{
+  margin: 0; letter-spacing: -0.02em; font-weight: 800; font-size: clamp(28px, 4vw, 40px);
+  background: linear-gradient(120deg, var(--text), var(--primary));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: 0 1px 0 rgba(255,255,255,.03);
+}
+.controls{ display:flex; gap: 10px; flex-wrap: wrap }
+
+.btn{
+  border: 0; padding: 10px 14px; border-radius: 12px; background: var(--panel);
+  color: var(--text); box-shadow: var(--shadow); cursor: pointer; transition: transform .1s ease, filter .1s ease, background .2s ease;
+}
+.btn:hover{ transform: translateY(-1px); filter: brightness(1.1) }
+.btn:active{ transform: translateY(1px) }
+.btn[disabled]{ opacity: .6; cursor: not-allowed }
+.btn.primary{ background: linear-gradient(180deg, color-mix(in srgb, var(--primary), #fff 12%), var(--primary)); color: white }
+.btn.subtle{ background: color-mix(in srgb, var(--panel), var(--glass) 60%) }
+
+.app__main{ display: grid; gap: 16px }
+
+.scoreboard{
+  display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px;
+}
+.score{ background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; display:flex; align-items: center; gap: 10px; justify-content:center }
+.score__value{ font-weight: 800; font-size: 24px }
+.badge{ width: 32px; height: 32px; border-radius: 10px; display:inline-grid; place-items:center; font-weight:900; }
+.badge.x{ background: linear-gradient(180deg, rgba(96,165,250,.2), rgba(96,165,250,.05)); color: #93c5fd; border: 1px solid rgba(96,165,250,.35) }
+.badge.o{ background: linear-gradient(180deg, rgba(52,211,153,.2), rgba(52,211,153,.05)); color: #86efac; border: 1px solid rgba(52,211,153,.35) }
+.badge.draw{ background: linear-gradient(180deg, rgba(148,163,184,.2), rgba(148,163,184,.05)); color: #cbd5e1; border: 1px solid rgba(148,163,184,.35) }
+
+.status{ display:grid; place-items:center; min-height: 40px; padding: 6px 0; color: var(--muted) }
+
+.board{
+  aspect-ratio: 1 / 1; width: min(86vw, 640px); margin: 0 auto;
+  display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 16px; border-radius: calc(var(--radius) + 8px);
+  background: color-mix(in srgb, var(--panel-2), var(--glass) 40%);
+  box-shadow: var(--shadow);
+}
+
+.cell{
+  position: relative; display:grid; place-items:center; border-radius: 18px; cursor: pointer; user-select:none;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--panel), black 6%), color-mix(in srgb, var(--panel-2), white 4%));
+  box-shadow: 0 20px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06), inset 0 -4px 12px rgba(0,0,0,.25);
+  transition: transform .15s ease, box-shadow .2s ease, background .2s ease, filter .2s ease;
+}
+.cell:hover{ transform: translateY(-2px); box-shadow: 0 24px 60px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.08), inset 0 -4px 14px rgba(0,0,0,.28) }
+.cell:active{ transform: translateY(1px) }
+.cell.filled{ cursor: default; filter: saturate(.85) }
+
+/* 3D Marks */
+.mark{ position: relative; width: 64%; height: 64%; display:block; }
+
+.mark.x{ filter: drop-shadow(0 8px 20px rgba(96,165,250,.35)) }
+.mark.o{ filter: drop-shadow(0 8px 20px rgba(52,211,153,.35)) }
+
+/* X built with two beveled bars */
+.mark.x::before, .mark.x::after{
+  content:""; position: absolute; inset: 0; border-radius: 10px; transform-origin: center; transform: rotate(45deg);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--primary), white 16%), color-mix(in srgb, var(--primary), black 16%));
+  box-shadow: inset 0 2px 1px rgba(255,255,255,.5), inset 0 -6px 12px rgba(0,0,0,.45);
+}
+.mark.x::after{ transform: rotate(-45deg) }
+
+/* O built with thick torus illusion */
+.mark.o{
+  border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.6), rgba(255,255,255,0) 50%),
+    radial-gradient(circle at 70% 65%, rgba(0,0,0,.35), rgba(0,0,0,0) 60%),
+    conic-gradient(from 0deg at 50% 50%, color-mix(in srgb, var(--accent), white 18%), color-mix(in srgb, var(--accent), black 18%), color-mix(in srgb, var(--accent), white 18%));
+  -webkit-mask: radial-gradient(circle, transparent 38%, black 40%);
+          mask: radial-gradient(circle, transparent 38%, black 40%);
+}
+
+/* Win highlight */
+.cell.win{ outline: 3px solid color-mix(in srgb, var(--accent), white 20%); box-shadow: 0 0 0 4px rgba(16,185,129,.15), 0 16px 40px rgba(16,185,129,.24), inset 0 1px 0 rgba(255,255,255,.06) }
+
+/* Footer theme switch */
+.app__footer{ display:flex; align-items:center; justify-content: space-between; gap: 12px; color: var(--muted); padding-top: 8px }
+.switch{ position: relative; width: 52px; height: 30px; display:inline-block }
+.switch input{ display:none }
+.slider{ position:absolute; inset:0; background: color-mix(in srgb, var(--panel), var(--glass) 60%); border-radius: 999px; box-shadow: var(--shadow) }
+.slider::before{ content:""; position: absolute; left: 4px; top: 4px; width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(180deg, #fff, #c7d2fe); box-shadow: 0 6px 18px rgba(0,0,0,.25) ; transition: transform .2s ease }
+.switch input:checked + .slider::before{ transform: translateX(22px) }
+
+/* Responsive */
+@media (max-width: 640px){
+  .board{ width: min(92vw, 560px) }
+}
